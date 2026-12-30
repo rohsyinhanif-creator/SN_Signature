@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SummitNext Signature Portal</title><meta name="robots" content="noindex"><style>:root{color-scheme:light;--bg:#f3f6f7;--tx:#1f2933}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14191d;--tx:#e8edf0}}
+body{padding-bottom:40px;background:var(--bg);color:var(--tx);font-family:Montserrat,Arial,sans-serif;max-width:560px;margin:auto;padding:20px}label{display:block;margin:8px 0;font-size:14px}input{display:block;width:100%;box-sizing:border-box;padding:8px;margin-top:3px;font:inherit}
+h2{font-size:15px;margin-top:28px}.card{background:#fff;padding:20px;overflow-x:auto}button{margin-top:8px;padding:8px 14px;font:inherit;cursor:pointer}</style><header style="padding:16px 0;text-align:center"><img src="logo.png" alt="SummitNext - Beyond Process Outsourcing" style="width:240px;max-width:100%;display:inline-block"></header><h1 style="font-size:22px;margin-bottom:4px">SummitNext Signature Portal</h1><ol><li>Fill in your details and add a photo.</li><li>Press Copy under the signature you want.</li><li>Paste it into your email signature settings and send yourself a test.</li></ol><label>Name<input id="name" placeholder="Your full name"></label><label>Designation<input id="title" placeholder="Your designation"></label><label>Company<input id="company" value="SummitNext"></label><label>Phone<input id="phone" placeholder="+60 12-345 6789"></label><label>Website<input id="web" value="summitnext.com"></label><label>LinkedIn link<input id="li" placeholder="linkedin.com/in/yourname"></label><label>WhatsApp link<input id="wa" placeholder="Leave blank to use your phone number"></label><label>Photo<input id="photo" type="file" accept="image/*"></label><button onclick="rm()">Remove photo</button><p id="m0" role="status"></p><h2>Full signature</h2><div class="card" id="s1"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:'Proxima Nova',Montserrat,Arial,sans-serif;text-align:left;line-height:1.4;white-space:nowrap"><tr><td width="215" height="6" bgcolor="#ee625e" style="background:#ee625e;font-size:0">&nbsp;</td><td width="170" height="6" bgcolor="#44a0d0" style="background:#44a0d0;font-size:0">&nbsp;</td></tr><tr><td style="padding-top:16px;vertical-align:top"><div data-f="name" style="font-size:15px;font-weight:700;color:#06122b">Your Name</div><div data-f="title" style="font-size:12px;color:#59636e">Designation</div><div data-f="company" style="font-size:12px;font-weight:700;color:#c93c3c">SummitNext</div><div style="font-size:12px;color:#06122b;padding-top:10px" data-f="phone">Phone number</div><div data-w="web" style="font-size:12px"><a data-l="web" data-f="web" href="https://summitnext.com" style="color:#1c6e95;text-decoration:none">summitnext.com</a></div><div style="padding-top:10px"><span data-w="li"><a data-l="li" href="#" style="display:inline-block;background:#ee625e;color:#06122b;font-size:11px;font-weight:700;padding:5px 13px;border-radius:14px;text-decoration:none">LinkedIn</a>&nbsp;</span><span data-w="wa"><a data-l="wa" href="#" style="display:inline-block;background:#ee625e;color:#06122b;font-size:11px;font-weight:700;padding:5px 13px;border-radius:14px;text-decoration:none">WhatsApp</a></span></div></td><td align="center" style="padding-top:10px;vertical-align:top"><img data-p width="90" height="90" alt="" style="display:none;margin:0 auto 12px;border-radius:50%"><img src="https://rohsyinhanif-creator.github.io/SN_Signature/logo.png" width="170" height="55" alt="SummitNext - Beyond Process Outsourcing" style="display:inline-block;border:0"></td></tr></table></div><button onclick="cp(1)">Copy</button><p id="m1" role="status"></p><h2>Short signature</h2><div class="card" id="s2"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:'Proxima Nova',Montserrat,Arial,sans-serif;text-align:left;line-height:1.4;white-space:nowrap"><tr><td style="font-size:12px"><div data-f="name" style="font-size:15px;font-weight:700;color:#06122b">Your Name</div><div data-f="title" style="font-size:12px;color:#59636e">Designation</div><div data-f="company" style="font-size:12px;font-weight:700;color:#c93c3c">SummitNext</div><div style="font-size:12px;color:#06122b"><span data-f="phone">Phone number</span><span data-w="li">&nbsp; <span style="color:#ee625e">/</span> &nbsp;<a data-l="li" href="#" style="color:#1c6e95;font-weight:700;text-decoration:none">LinkedIn</a></span><span data-w="wa">&nbsp; <span style="color:#ee625e">/</span> &nbsp;<a data-l="wa" href="#" style="color:#06122b;font-weight:700;text-decoration:none">WhatsApp</a></span></div></td></tr></table></div><button onclick="cp(2)">Copy</button><p id="m2" role="status"></p><script>
+function v(k){return document.getElementById(k).value.trim()}
+function say(i,t){for(const n of [0,1,2])document.getElementById('m'+n).textContent=n==i?t:''}
+function num(p){
+  p=p.replace(/\(0\)/g,'').replace(/(ext|x|#).*$/i,'').trim();
+  const d=p.replace(/\D/g,'');
+  if(p.startsWith('+'))return d;
+  if(d.startsWith('00'))return d.slice(2);
+  return d.startsWith('0')?'60'+d.slice(1):d;
+}
+function link(k){
+  const u=v(k);
+  if(k=='wa'){
+    const n=!u?num(v('phone')):/^[+\d\s().-]+$/.test(u)?num(u):null;
+    if(n!==null)return n?'https://wa.me/'+n:'';
+  }
+  return !u||/^https?:\/\//i.test(u)?u:'https://'+u;
+}
+function upd(){
+  for(const k of ['name','title','company','phone','web'])document.querySelectorAll('[data-f='+k+']').forEach(e=>e.textContent=v(k)||{name:'Your Name',title:'Designation',phone:'Phone number'}[k]||'');
+  for(const k of ['li','wa','web']){
+    const u=link(k);
+    document.querySelectorAll('[data-l='+k+']').forEach(e=>e.setAttribute('href',u||'#'));
+    document.querySelectorAll('[data-w='+k+']').forEach(e=>e.style.display=u?'':'none');
+  }
+}
+document.addEventListener('input',upd);upd();
+function setP(src){document.querySelectorAll('[data-p]').forEach(e=>{e.style.display=src?(e.tagName=='IMG'?'block':'table-cell'):'none';if(e.tagName=='IMG'){if(src)e.src=src;else e.removeAttribute('src')}})}
+function rm(){document.getElementById('photo').value='';setP('')}
+document.getElementById('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.beginPath();x.arc(80,80,80,0,7);x.clip();x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);setP(c.toDataURL('image/png'));say(0,'');};im.onerror=()=>say(0,'That photo could not be read. Try a JPG or PNG.');const fr=new FileReader();fr.onload=()=>im.src=fr.result;fr.readAsDataURL(f)});
+function cp(i){
+const miss=[['name','name'],['title','designation'],['phone','phone number']].filter(([k])=>!v(k));
+if(miss.length){say(i,'Not copied. Please fill in your '+miss.map(m=>m[1]).join(', ')+' first.');return}
+const r=document.createRange();const card=document.getElementById('s'+i),t=card.firstChild.cloneNode(true);t.querySelectorAll('[data-p],[data-w]').forEach(e=>{if(e.style.display=='none')e.remove()});const tmp=card.cloneNode(false);tmp.removeAttribute('id');t.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));tmp.appendChild(t);document.body.appendChild(tmp);r.selectNode(t);const s=getSelection();s.removeAllRanges();s.addRange(r);const ok=document.execCommand('copy');say(i,ok?'Copied. Paste it into your email signature settings.':'Copy failed. Select the signature and copy it by hand.');if(ok)s.removeAllRanges();tmp.remove()}
+</script>
+</html>
